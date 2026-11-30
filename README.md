@@ -14,6 +14,9 @@ Control **UltraRig alpha 13.1** on the M-VAVE Tank-G from your **phone, tablet o
 - Made for the stage: everything fits on one screen on any device, the screen can stay on, and it reconnects by itself.
 - English, Português, Español; dark and light themes.
 
+## What it does not do
+It is a **stage controller**, not an editor: it switches presets and scenes, turns blocks on and off, sets the tempo and opens the tuner. It does **not** change effect parameters (knobs), amps or IRs, and it does **not** save presets. Keep using the UltraRig app / Editor for that.
+
 ## How to connect
 | Device | How | Browser |
 |---|---|---|
@@ -32,6 +35,6 @@ https://yagoaz376-sudo.github.io/ultrarig-remote/?tgsim=demo
 Independent, unofficial project. Not made, endorsed or supported by M-VAVE or by the UltraRig author. Tank-G is a trademark of M-VAVE. It talks to the pedal only through the same Bluetooth / USB text commands the official UltraRig tools use; the UltraRig firmware is not modified.
 
 ---
-**PT:** Controle o UltraRig alpha 13.1 (Tank-G) pelo celular, tablet ou PC, direto no navegador. No iPhone/iPad, abra o link no app grátis **Bluefy**. Grátis, sem instalar, nada é salvo no pedal.
+**PT:** Controle o UltraRig alpha 13.1 (Tank-G) pelo celular, tablet ou PC, direto no navegador. No iPhone/iPad, abra o link no app grátis **Bluefy**. É um controle de palco (presets, cenas, blocos liga/desliga): não edita parâmetros nem salva presets. Grátis, sem instalar, nada é salvo no pedal.
 
-**ES:** Controla UltraRig alpha 13.1 (Tank-G) desde el celular, la tablet o la PC, en el navegador. En iPhone/iPad, abre el enlace en la app gratuita **Bluefy**. Gratis, sin instalar, no se guarda nada en el pedal.
+**ES:** Controla UltraRig alpha 13.1 (Tank-G) desde el celular, la tablet o la PC, en el navegador. En iPhone/iPad, abre el enlace en la app gratuita **Bluefy**. Es un control para el escenario (presets, escenas, bloques on/off): no edita parámetros ni guarda presets. Gratis, sin instalar, no se guarda nada en el pedal.
