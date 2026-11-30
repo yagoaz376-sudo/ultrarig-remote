@@ -23,7 +23,6 @@
       <button type="button" class="tg-chip" id="tg-tap" title="Tap the beat: sets the Tank-G's tempo"><b class="mono" id="tg-bpm">—</b><span id="tg-bpm-s">BPM</span></button>
       <button type="button" class="tg-chip" id="tg-tuner" aria-pressed="false" title="Turns the Tank-G's tuner on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><circle cx="12" cy="17" r="3"/><path d="M5.5 7.5l2 2M18.5 7.5l-2 2"/></svg><span>Tuner</span></button>
       </div>
-      <button type="button" class="tg-chip tg-icon" id="tg-reload" title="Reload the page" aria-label="Reload the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
       <button type="button" class="tg-chip tg-icon" id="tg-gear" title="Settings" aria-label="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </header>
 
@@ -84,6 +83,9 @@
       </section>
       <section class="tg-set-sec">
         <button type="button" class="tg-switch" id="tg-wake" role="switch" aria-pressed="false"><span><b>Keep the screen on</b><small>So it doesn't go dark while you play</small></span><i aria-hidden="true"></i></button>
+      </section>
+      <section class="tg-set-sec">
+        <button type="button" class="btn tg-reload" id="tg-reload">Reload the page</button>
       </section>
       <section class="tg-set-sec" id="tg-set-conn" hidden>
         <button type="button" class="btn tg-disc" id="tg-disc">Disconnect the Tank-G</button>
@@ -615,7 +617,6 @@
       if (b.id === "tg-connect-ble") return connect(true, "ble");
       if (b.id === "tg-gear") return openSettings();
       if (b.id === "tg-pair") return pairAgain();
-      if (b.id === "tg-reload") { closePort().finally(() => location.reload()); return; }
       if (b.dataset.scene != null) return scene(+b.dataset.scene);
       if (b.dataset.fx != null) return block(+b.dataset.fx);
       if (b.dataset.pstep) return stepPreset(+b.dataset.pstep);
@@ -630,6 +631,7 @@
       if (b.id === "tg-wake") return setWake(!wake);
       if (b.dataset.themeSet) return setTheme(b.dataset.themeSet);
       if (b.id === "tg-disc") { $("#tg-set").hidden = true; return disconnect(); }
+      if (b.id === "tg-reload") { closePort().finally(() => location.reload()); return; }
     });
     $("#tg-grid").addEventListener("click", e => {
       if (e.target.id === "tg-grid" || e.target.closest("#tg-grid-x")) { $("#tg-grid").hidden = true; return; }
@@ -654,7 +656,7 @@
   { const l = new URLSearchParams(location.search).get("lang"); if ((l === "pt" || l === "en") && window.PSI18N) window.PSI18N.set(l); }
   function placeTools() {
     const tools = $("#tg-tools");
-    if (PHONE.matches) $("#tg-body").insertBefore(tools, $(".tg-scenes")); else $(".tg-top").insertBefore(tools, $("#tg-reload"));
+    if (PHONE.matches) $("#tg-body").insertBefore(tools, $(".tg-scenes")); else $(".tg-top").insertBefore(tools, $("#tg-gear"));
   }
   placeTools();
   PHONE.addEventListener("change", () => { placeTools(); paint(); });

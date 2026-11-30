@@ -294,6 +294,6 @@ body[data-standalone] .tg-top .lang-seg { background: var(--tg-card); border: 1p
 .tg-switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .2s; }
 .tg-switch[aria-pressed="true"] i { background: var(--on); }
 .tg-switch[aria-pressed="true"] i::after { transform: translateX(18px); }
-.tg-disc { width: 100%; height: 46px; color: var(--hit); }
+.tg-disc, .tg-reload { width: 100%; height: 46px; } .tg-disc { color: var(--hit); }
 @media (prefers-reduced-motion: reduce) { .tg-switch i, .tg-switch i::after { transition: none; } }
 @media (prefers-reduced-motion: reduce) { #tg-tap.pulse, .tg-conn[data-st="connecting"] .tg-dot { animation: none; } .tg-scene, .tg-fx { transition: none; } }

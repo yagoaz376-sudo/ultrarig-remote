@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1080">
-<title>Tank-G Remote · flyer</title>
+<title>UltraRig Remote · flyer</title>
 <!-- Flyer source (1080×1350). ?lang=pt | en. Exported to flyer-pt.png / flyer-en.png with headless Edge
      (see tools/make-tankg-flyer in the app repo notes). The phone shows the real app (?tgsim=demo) in an iframe. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,14 +22,14 @@
   .kicker .led { width: 11px; height: 11px; border-radius: 50%; background: var(--led); box-shadow: 0 0 0 4px rgba(255, 122, 47, .16); }
   .kicker .sp { flex: 1; }
   .left { padding-top: 40px; display: flex; flex-direction: column; min-height: 0; }
-  h1 { font: 900 82px/.94 "Inter Tight", Inter, sans-serif; letter-spacing: -.045em; }
+  h1 { font: 900 60px/.97 "Inter Tight", Inter, sans-serif; letter-spacing: -.045em; }
   h1 em { font-style: normal; color: var(--led); }
-  .sub { margin-top: 22px; font-size: 23px; line-height: 1.38; color: var(--muted); max-width: 520px; }
+  .sub { margin-top: 18px; font-size: 20px; line-height: 1.38; color: var(--muted); max-width: 520px; }
   .sub b { color: var(--ink); font-weight: 600; }
-  ol { list-style: none; margin-top: 34px; border-top: 1px solid var(--line); }
-  li { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  ol { list-style: none; margin-top: 24px; border-top: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 38px 1fr; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
   li .n { font: 700 13px/1 "JetBrains Mono", monospace; color: var(--led); letter-spacing: .04em; }
-  li p { font-size: 17.5px; line-height: 1.3; color: var(--muted); }
+  li p { font-size: 15.5px; line-height: 1.28; color: var(--muted); }
   li p b { color: var(--ink); font-weight: 650; }
   .right { padding-top: 40px; display: flex; justify-content: center; align-items: flex-start; }
   /* phone: the real app at iPhone width */
@@ -37,12 +37,14 @@
     box-shadow: 0 0 0 2px #2c2d33, 0 40px 80px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .06); }
   .phone::after { content: ""; position: absolute; top: 22px; left: 50%; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 2; }
   .screen { width: 390px; height: 844px; border-radius: 52px; overflow: hidden; background: #0a0d18; position: relative; }
-  .screen iframe { width: 390px; height: 844px; border: 0; display: block; padding-top: 0; }
+  .screen iframe { width: 390px; height: 796px; border: 0; display: block; }
+  .sbar { height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 40px; font: 600 15px/1 Inter, sans-serif; color: #f2efe8; background: #0b0e18; }
+  .sbar-r { display: flex; gap: 5px; align-items: flex-end; } .sbar-r i { width: 4px; background: #f2efe8; border-radius: 1px; } .sbar-r i:nth-child(1) { height: 6px; } .sbar-r i:nth-child(2) { height: 9px; } .sbar-r i:nth-child(3) { height: 12px; }
   .foot { grid-column: 1 / -1; margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 150px 1fr; gap: 28px; align-items: center; }
   .qr { width: 150px; height: 150px; background: #f2efe8; border-radius: 16px; padding: 12px; }
   .qr svg { width: 100%; height: 100%; display: block; }
   .go { font: 600 15px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .url { margin-top: 10px; font: 700 31px/1.1 "JetBrains Mono", monospace; letter-spacing: -.01em; color: var(--ink); }
+  .url { margin-top: 10px; font: 700 38px/1.1 "JetBrains Mono", monospace; letter-spacing: -.01em; color: var(--ink); }
   .url span { color: var(--led); }
   .facts { margin-top: 14px; font-size: 17px; color: var(--muted); }
   .facts b { color: var(--ink); font-weight: 600; }
@@ -51,69 +53,89 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="kicker"><span class="led"></span><span data-t="kicker"></span><span class="sp"></span><span>Tank-G Remote</span></div>
+  <div class="kicker"><span class="led"></span><span data-t="kicker"></span><span class="sp"></span><span>UltraRig Remote</span></div>
   <div class="left">
     <h1 data-t="h1"></h1>
     <p class="sub" data-t="sub"></p>
     <ol id="feat"></ol>
   </div>
-  <div class="right"><div class="phone"><div class="screen"><iframe id="app" title="Tank-G Remote" scrolling="no"></iframe></div></div></div>
+  <div class="right"><div class="phone"><div class="screen"><div class="sbar"><span>9:41</span><span class="sbar-r"><i></i><i></i><i></i></span></div><iframe id="app" title="UltraRig Remote" scrolling="no"></iframe></div></div></div>
   <div class="foot">
     <div class="qr" id="qr"></div>
     <div>
       <div class="go" data-t="go"></div>
-      <div class="url">yagoaz376-sudo.github.io/<span>tankg-remote</span></div>
+      <div class="url">tinyurl.com/<span>ultrarigremote</span></div>
       <div class="facts" data-t="facts"></div>
       <div class="legal" data-t="legal"></div>
     </div>
   </div>
 </div>
 <script>
-  const URL_SITE = "https://yagoaz376-sudo.github.io/tankg-remote/";
+  const URL_SHORT = "https://tinyurl.com/ultrarigremote";
   const T = {
     pt: {
-      kicker: "Para Tank-G com UltraRig alpha 13.1",
-      h1: "Controle o Tank-G pelo <em>iPhone.</em>",
-      sub: "E também pelo iPad, Android e computador. <b>Direto no navegador</b>, sem instalar nada.",
+      kicker: "Para UltraRig alpha 13.1 · M-VAVE Tank-G",
+      h1: "Controle o UltraRig pelo <em>celular, tablet ou PC.</em>",
+      sub: "<b>Funciona no iPhone e no iPad</b> pelo Bluetooth, com o navegador grátis <b>Bluefy</b>. Direto no navegador, sem instalar nada.",
       feat: [
-        ["iPhone e iPad", "pelo Bluetooth, no app grátis Bluefy."],
-        ["Android e computador", "Bluetooth ou cabo USB, no Chrome."],
+        ["iPhone e iPad", "Bluetooth, no navegador Bluefy (App Store)."],
+        ["Android", "Bluetooth ou cabo USB, no Chrome."],
+        ["PC e Mac", "cabo USB ou Bluetooth, no Chrome ou Edge."],
         ["Presets 1A a 8D", "setas, grade e o nome de cada preset."],
         ["Cenas 1 a 4", "botões grandes, a cena ativa acesa."],
         ["Blocos de efeito", "liga e desliga com um toque, cor por tipo."],
         ["Cadeia de sinal", "antes e depois do amp, com estéreo A/B."],
-        ["Tap tempo", "o BPM pisca no tempo da música."],
-        ["Afinador", "liga e desliga na hora."],
+        ["Tap tempo e afinador", "o BPM pisca no tempo da música."],
         ["Feito para o palco", "tudo numa tela, tela acesa, reconecta sozinho."],
-        ["Português e inglês", "tema escuro e claro."],
+        ["3 idiomas", "português, inglês e espanhol; tema escuro e claro."],
       ],
-      go: "Aponte a câmera ou abra no navegador",
-      facts: "<b>Grátis.</b> Sem cadastro. Nada é salvo no pedal: só muda o som ao vivo. No iPhone e no iPad, abra o link no <b>Bluefy</b>.",
+      go: "Aponte a câmera ou digite no navegador",
+      facts: "<b>Grátis.</b> Sem cadastro. Nada é salvo no pedal: só muda o som ao vivo.",
       legal: "Projeto independente, sem ligação com a M-VAVE nem com o autor do UltraRig. Tank-G é marca da M-VAVE. Uma conexão por vez: feche o app UltraRig antes de usar.",
     },
     en: {
-      kicker: "For the Tank-G with UltraRig alpha 13.1",
-      h1: "Control your Tank-G from an <em>iPhone.</em>",
-      sub: "Also from an iPad, Android phone or computer. <b>Right in the browser</b>, nothing to install.",
+      kicker: "For UltraRig alpha 13.1 · M-VAVE Tank-G",
+      h1: "Control UltraRig from your <em>phone, tablet or computer.</em>",
+      sub: "<b>Works on iPhone and iPad</b> over Bluetooth, with the free <b>Bluefy</b> browser. Right in the browser, nothing to install.",
       feat: [
-        ["iPhone and iPad", "over Bluetooth, in the free Bluefy app."],
-        ["Android and computer", "Bluetooth or USB cable, in Chrome."],
+        ["iPhone and iPad", "Bluetooth, in the Bluefy browser (App Store)."],
+        ["Android", "Bluetooth or USB cable, in Chrome."],
+        ["PC and Mac", "USB cable or Bluetooth, in Chrome or Edge."],
         ["Presets 1A to 8D", "arrows, a grid and each preset's name."],
         ["Scenes 1 to 4", "big buttons, the active scene lit."],
         ["Effect blocks", "on and off with one tap, coloured by type."],
         ["Signal chain", "before and after the amp, with stereo A/B."],
-        ["Tap tempo", "the BPM blinks on the beat."],
-        ["Tuner", "on and off in a tap."],
+        ["Tap tempo and tuner", "the BPM blinks on the beat."],
         ["Made for the stage", "one screen, screen stays on, reconnects by itself."],
-        ["English and Portuguese", "dark and light themes."],
+        ["3 languages", "English, Portuguese and Spanish; dark and light."],
       ],
-      go: "Point your camera or open it in the browser",
-      facts: "<b>Free.</b> No sign-up. Nothing is saved on the pedal: it only changes the sound live. On iPhone and iPad, open the link in <b>Bluefy</b>.",
+      go: "Point your camera or type it in the browser",
+      facts: "<b>Free.</b> No sign-up. Nothing is saved on the pedal: it only changes the sound live.",
       legal: "Independent project, not affiliated with M-VAVE or the UltraRig author. Tank-G is a trademark of M-VAVE. One connection at a time: close the UltraRig app first.",
     },
+    es: {
+      kicker: "Para UltraRig alpha 13.1 · M-VAVE Tank-G",
+      h1: "Controla UltraRig desde el <em>celular, la tablet o la PC.</em>",
+      sub: "<b>Funciona en iPhone y iPad</b> por Bluetooth, con el navegador gratuito <b>Bluefy</b>. En el navegador, sin instalar nada.",
+      feat: [
+        ["iPhone y iPad", "Bluetooth, en el navegador Bluefy (App Store)."],
+        ["Android", "Bluetooth o cable USB, en Chrome."],
+        ["PC y Mac", "cable USB o Bluetooth, en Chrome o Edge."],
+        ["Presets 1A a 8D", "flechas, cuadrícula y el nombre de cada preset."],
+        ["Escenas 1 a 4", "botones grandes, la escena activa encendida."],
+        ["Bloques de efecto", "se encienden y apagan con un toque, color por tipo."],
+        ["Cadena de señal", "antes y después del amp, con estéreo A/B."],
+        ["Tap tempo y afinador", "el BPM parpadea al ritmo."],
+        ["Hecho para el escenario", "todo en una pantalla, siempre encendida, se reconecta solo."],
+        ["3 idiomas", "español, inglés y portugués; tema oscuro y claro."],
+      ],
+      go: "Apunta la cámara o escríbelo en el navegador",
+      facts: "<b>Gratis.</b> Sin registro. No se guarda nada en el pedal: solo cambia el sonido en vivo.",
+      legal: "Proyecto independiente, sin relación con M-VAVE ni con el autor de UltraRig. Tank-G es marca de M-VAVE. Una conexión a la vez: cierra la app UltraRig antes de usarlo.",
+    },
   };
-  const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "pt";
-  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  const q = new URLSearchParams(location.search).get("lang"), lang = q === "en" || q === "es" ? q : "pt";
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
   const t = T[lang];
   for (const el of document.querySelectorAll("[data-t]")) el.innerHTML = t[el.dataset.t];
   document.getElementById("feat").innerHTML = t.feat.map(([a, b], i) => `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><p><b>${a}</b> ${b}</p></li>`).join("");
@@ -121,7 +143,7 @@
   try { localStorage.setItem("tg-sim-names", JSON.stringify({ 0: "Clean Stereo" })); localStorage.setItem("ps-theme", "dark"); } catch {}
   document.getElementById("app").src = `./?tgsim=demo&lang=${lang}`;
   // QR
-  const qr = qrcode(0, "M"); qr.addData(URL_SITE + (lang === "en" ? "?lang=en" : "")); qr.make();
+  const qr = qrcode(0, "M"); qr.addData(URL_SHORT); qr.make();
   document.getElementById("qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
   const svg = document.querySelector("#qr svg"); if (svg) { svg.querySelector("rect") && svg.querySelector("rect").setAttribute("fill", "#f2efe8"); }
 </script>
